@@ -14,18 +14,21 @@ class Member(models.Model):
         CHAIR = "chair"
         ADMIN = "admin"
 
-    email = models.CharField(max_length=254, unique=True)
+    email = models.EmailField(max_length=254, unique=True)
     full_name = models.CharField(max_length=200)
 
-    role = models.IntegerField(choices=MemberRole, default=MemberRole.VOTER)
+    role = models.CharField(max_length=20, choices=MemberRole.choices, default=MemberRole.VOTER)
 
     branch = models.ForeignKey(
         Branch,
-        related_name=models.CASCADE, #TODO: Confirm that when a branch is deleted that members are too
-        related_query_name="member"
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="members",
+        related_query_name="member",
     )
 
-    is_eliglble = models.BooleanField(default=False, help_text="Is financial or current member")
+    is_eligible = models.BooleanField(default=False, help_text="Is financial or current member")
 
     is_active = models.BooleanField(default=True, help_text="Can log in")
 
