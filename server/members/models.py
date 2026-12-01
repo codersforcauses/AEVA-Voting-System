@@ -2,14 +2,13 @@ from django.db import models
 
 
 class Branch(models.Model):
-    code=models.CharField(max_length=10,unique=True,help_text="e.g. NSW,VIC,QLD,WA")
-    name=models.CharField(max_length=100,unique=True,help_text="Full name,e.g: New South Wales")
+    code = models.CharField(max_length=10, unique=True, help_text="e.g. NSW,VIC,QLD,WA")
+    name = models.CharField(max_length=100, unique=True, help_text="Full name,e.g: New South Wales")
 
     def __str__(self):
         return self.code
 
 
-# Create your models here.
 class Member(models.Model):
 
     class MemberRole(models.TextChoices):
@@ -36,3 +35,5 @@ class Member(models.Model):
 
     is_active = models.BooleanField(default=True, help_text="Can log in")
 
+    def __str__(self):
+        return self.full_name
