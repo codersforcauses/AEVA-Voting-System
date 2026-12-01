@@ -1,8 +1,12 @@
 from django.db import models
 
-#TODO:
+
 class Branch(models.Model):
-    pass
+    code=models.CharField(max_length=10,unique=True,help_text="e.g. NSW,VIC,QLD,WA")
+    name=models.CharField(max_length=100,unique=True,help_text="Full name,e.g: New South Wales")
+
+    def __str__(self):
+        return self.code
 
 
 # Create your models here.
