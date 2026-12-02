@@ -40,8 +40,22 @@ class Election(models.Model):
             ),
         ]
 
+    # TODO: Validate timestamp consistency with election status.
+    # TODO: Implement and enforce valid election status transitions.
+
     def __str__(self):
         return self.title
+
+
+class CommitteePosition(models.Model):
+    code = models.CharField(max_length=30, unique=True)
+    name = models.CharField(max_length=100, unique=True)
+
+    class Meta:
+        db_table = "committee_position"
+
+    def __str__(self):
+        return self.name
 
 
 class ElectionPosition(models.Model):
@@ -58,16 +72,15 @@ class ElectionPosition(models.Model):
     election = models.ForeignKey(
         Election,
         on_delete=models.PROTECT,
-        related_name="positions"
+        related_name="positions",
     )
 
     # Reusable committee role
-    # TODO: Uncomment and update the foreign key once the
-    # CommitteePosition model is done. Confirm deletion policy
-    # committee_position = models.ForeignKey(
-    #     "app_label.CommitteePosition",
-    #     on_delete=models.PROTECT,
-    # )
+    committee_position = models.ForeignKey(
+         CommitteePosition,
+         on_delete=models.PROTECT,
+         related_name="election_positions",
+    )
 
     # Organisational level of the position
     level = models.CharField(
@@ -129,4 +142,4 @@ class ElectionPosition(models.Model):
     # TODO: Confirm position uniqueness requirements.
 
     def __str__(self):
-        return self.label or f"Election position {self.pk}"
+        return self.label or self.committee_position.name
