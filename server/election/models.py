@@ -5,9 +5,9 @@ class Election(models.Model):
     # TODO: Confirm election statuses and lifecycle rules
     class Status(models.TextChoices):
         DRAFT = "draft", "Draft"
-        SCHEDULED = "scheduled", "Scheduled"
         OPEN = "open", "Open"
         CLOSED = "closed", "Closed"
+        PUBLISHED = "published", "Published"
 
     title = models.CharField(max_length=200)
     scheduled_at = models.DateTimeField()
@@ -15,6 +15,7 @@ class Election(models.Model):
     status = models.CharField(
         max_length=20,
         choices=Status.choices,
+        default=Status.DRAFT,
     )
 
     opened_at = models.DateTimeField(null=True, blank=True)
@@ -113,7 +114,7 @@ class ElectionPosition(models.Model):
     )
 
     # Number of candidates that can be elected
-    seats_available = models.PositiveIntegerField()
+    seats_available = models.PositiveIntegerField(default=1)
 
     # Display sequence within the election
     display_order = models.PositiveIntegerField()
