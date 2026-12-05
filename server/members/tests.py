@@ -3,7 +3,7 @@ from django.db import IntegrityError, transaction
 from django.db.models import ProtectedError
 from django.test import TestCase
 
-from .models import Branch, Member
+from .models import Branch, Member, MemberRole
 
 
 class BranchModelTests(TestCase):
@@ -31,11 +31,11 @@ class MemberModelTests(TestCase):
             branch=self.branch,
         )
 
-    def test_str_returns_full_name(self):
-        self.assertEqual(str(self.member), "Jane Doe")
+    def test_str_returns_full_name_and_email(self):
+        self.assertEqual(str(self.member), "Jane Doe jane@example.com")
 
     def test_defaults(self):
-        self.assertEqual(self.member.role, Member.MemberRole.VOTER)
+        self.assertEqual(self.member.role, MemberRole.VOTER)
         self.assertFalse(self.member.is_eligible)
         self.assertTrue(self.member.is_active)
 
