@@ -46,7 +46,7 @@ class Member(models.Model):
             ),
         ]
 
-    email = models.EmailField(max_length=254, unique=True)
+    email = models.EmailField(max_length=254)
     full_name = models.CharField(max_length=200)
 
     role = models.CharField(max_length=20, choices=MemberRole.choices, default=MemberRole.VOTER)
