@@ -42,7 +42,7 @@ class Member(models.Model):
             ),
             models.CheckConstraint(
                 condition=models.Q(role__in=MemberRole.values),
-                name="order_status_valid",
+                name="member_role_valid",
             ),
         ]
 
