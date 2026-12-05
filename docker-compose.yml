@@ -12,3 +12,10 @@ services:
     env_file: ./server/.env
     ports:
       - 5432:5432
+
+  mailpit:
+    image: axllent/mailpit:latest
+    restart: unless-stopped
+    ports:
+      - "8025:8025"
+      - "1025:1025"
