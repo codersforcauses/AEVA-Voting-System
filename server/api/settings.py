@@ -52,6 +52,7 @@ INSTALLED_APPS = [
     "rest_framework",
     "corsheaders",
     "api.healthcheck",
+    "members.apps.MembersConfig"
 ]
 
 MIDDLEWARE = [
@@ -109,6 +110,8 @@ DATABASES = {
 
 # Password validation
 # https://docs.djangoproject.com/en/5.0/ref/settings/#auth-password-validators
+
+AUTH_USER_MODEL = "members.Member"
 
 AUTH_PASSWORD_VALIDATORS = [
     {
