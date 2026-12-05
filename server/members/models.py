@@ -1,5 +1,6 @@
 from django.db import models
 from django.db.models.functions import Upper, Lower
+from django.contrib.auth.models import AbstractBaseUser, PermissionsMixin, BaseUserManager
 
 
 class Branch(models.Model):
@@ -32,7 +33,31 @@ class MemberRole(models.TextChoices):
     ADMIN = "admin"
 
 
-class Member(models.Model):
+class MemberManager(BaseUserManager):
+    use_in_migrations = True
+
+    def create_user(self, email, full_name, password=None, **extra_fields):
+        if not email:
+            raise ValueError("Members must have an email address")
+        email = self.normalize_email(email).lower()
+        member = self.model(email=email, full_name=full_name, **extra_fields)
+        if password:
+            member.set_password(password)
+        else:
+            member.set_unusable_password()
+        member.save(using=self._db)
+        return member
+
+    def create_superuser(self, email, full_name, password=None, **extra_fields):
+        extra_fields.setdefault("is_staff", True)
+        extra_fields.setdefault("is_superuser", True)
+        extra_fields.setdefault("role", MemberRole.ADMIN)
+        if not password:
+            raise ValueError("Superusers must have a password")
+        return self.create_user(email, full_name, password, **extra_fields)
+
+
+class Member(AbstractBaseUser, PermissionsMixin):
     class Meta:
         constraints = [
             models.UniqueConstraint(
@@ -46,7 +71,7 @@ class Member(models.Model):
             ),
         ]
 
-    email = models.EmailField(max_length=254)
+    email = models.EmailField(max_length=254, unique=True)
     full_name = models.CharField(max_length=200)
 
     role = models.CharField(max_length=20, choices=MemberRole.choices, default=MemberRole.VOTER)
@@ -63,6 +88,13 @@ class Member(models.Model):
     is_eligible = models.BooleanField(default=False, help_text="Is financial or current member")
 
     is_active = models.BooleanField(default=True, help_text="Can log in")
+
+    is_staff = models.BooleanField(default=False)
+
+    objects = MemberManager()
+
+    USERNAME_FIELD = "email"
+    REQUIRED_FIELDS = ["full_name"]
 
     def __str__(self):
         return f"{self.full_name} {self.email}"
